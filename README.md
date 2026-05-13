@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# Arkive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A desktop knowledge graph and canvas workspace. Free-form drawing, markdown notes, interactive HTML, web previews, and Mermaid diagrams — all on an infinite canvas.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Infinite canvas** with pan, zoom, lasso select
+- **Shape nodes** — rectangle, rounded, circle, diamond, hexagon, pill
+- **Rough.js sketch mode** — hand-drawn style borders
+- **Markdown notes** with LaTeX math ($...$, $$...$$) and syntax-highlighted code blocks
+- **Interactive HTML** nodes rendered in sandboxed iframes
+- **Web preview** nodes — embed any URL
+- **Mermaid import** — flowchart, mindmap, state diagram parsed into editable shapes
+- **Edge styling** — straight/bezier/step, dash patterns, colors, arrows, labels
+- **Force-directed layout** toggle
+- **Properties panel** — fill, border, opacity, shape, font, font size, sketch mode
+- **File vault** — read/write markdown and HTML from local folders
+- **Auto-save** with debounce
+- **Dark mode** (follows system)
+- **Floating toolbar** (Excalidraw-style)
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Technology |
+|-------|-----------|
+| Desktop | Tauri v2 (Rust) |
+| Frontend | React 18 + TypeScript |
+| Canvas | @xyflow/react |
+| State | Zustand |
+| Markdown | react-markdown + remark-math + rehype-katex + rehype-highlight |
+| Sketch | Rough.js |
+| Diagrams | Mermaid |
+| Styling | Tailwind CSS + CSS variables |
+| Build | Vite |
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install dependencies
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Development (opens Tauri window with hot-reload)
+npx tauri dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Build production app
+npx tauri build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Vault Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+~/MyVault/
+├── .arkive/
+│   └── graph.json       # node positions, edges, viewport
+├── notes/
+│   ├── topic.md
+│   └── ideas.md
+├── html/
+│   └── widget.html
+└── assets/
+    └── images/
+```
+
+## Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| V | Select tool |
+| L | Lasso select |
+| H | Hand (pan) |
+| C | Line / Arrow tool |
+| R | Rectangle |
+| O | Circle |
+| D | Diamond |
+| T | Text |
+| Delete/Backspace | Delete selected |
+| Double-click node | Open modal editor |
+
+## License
+
+MIT
