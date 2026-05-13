@@ -1,0 +1,27 @@
+[package]
+name = "arkive"
+version = "0.1.0"
+description = "A knowledge graph canvas application"
+authors = ["you"]
+edition = "2021"
+
+[[bin]]
+name = "arkive"
+path = "src/main.rs"
+
+[lib]
+name = "arkive_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+notify = { version = "6", features = ["macos_fsevent"] }
+notify-debouncer-mini = "0.4"
+tokio = { version = "1", features = ["full"] }
